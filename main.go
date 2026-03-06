@@ -132,6 +132,6 @@ func main() {
 		lines := strings.ReplaceAll(result.String(), "?", padding)
 		fmt.Print(lines)
 	default:
-		fmt.Print("Hello")
+		fmt.Print("--align=<type> not supported, Defaulted to Left")
 	}
 }
