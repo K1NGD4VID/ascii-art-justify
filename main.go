@@ -20,26 +20,12 @@ var sides = map[string]string{
 }
 
 func main() {
-
-	var banners = map[string]string{
-		"standard":   "banners/standard.txt",
-		"shadow":     "banners/shadow.txt",
-		"thinkertoy": "banners/thinkertoy.txt",
-	}
-	var sides = map[string]string{
-		"left":    "left",
-		"center":  "center",
-		"right":   "right",
-		"justify": "justify",
-	}
-
 	if len(os.Args) < 2 || len(os.Args) > 4 {
 		fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]")
 		return
 	}
 
 	text := ""
-	var padding string
 	banner := banners["standard"]
 	side := sides["left"]
 
@@ -87,51 +73,79 @@ func main() {
 
 	standardStr := strings.ReplaceAll(string(standardBytes), "\r\n", "\n")
 	arts := strings.Split(standardStr, "\n")
-	spaces := strings.Count(text, " ")
 	text = strings.ReplaceAll(text, "\\n", "\n")
 	word := strings.Split(text, "\n")
-	result := strings.Builder{}
 
-	var lineOutput string
+	result := strings.Builder{}
+	terLength := 80
 
 	for _, t := range word {
 		if t == "" {
 			result.WriteByte('\n')
 			continue
 		}
+
+		spaces := strings.Count(t, " ")
+		if side == "justify" && spaces == 0 {
+			fmt.Println("Input Error: input has to have at least two word")
+			return
+		}
+
 		for i := 0; i < 9; i++ {
+			var currentLine string
+
 			for _, index := range t {
-				if index == ' ' && side == "justify" {
-					result.WriteString("?")
-				}
-				ascii := int(index) - 32
-				if int(index) < 32 || int(index) > 126 {
+				if side == "justify" && index == ' ' {
+					currentLine += "?"
 					continue
 				}
+
+				ascii := int(index) - 32
+
+				if ascii < 0 || ascii > 94 {
+					continue
+				}
+
 				start := ascii * 9
 				if start+i < len(arts) {
-					result.WriteString(arts[start+i])
-					lineOutput += arts[start+i]
+					currentLine += arts[start+i]
 				}
 			}
-			result.WriteByte('\n')
+
+			if currentLine == "" {
+				result.WriteByte('\n')
+				continue
+			}
+
+			var padding string
+			switch side {
+			case "right":
+				padLen := terLength - len(currentLine)
+				if padLen > 0 {
+					padding = strings.Repeat(" ", padLen)
+				}
+			case "center":
+				padLen := (terLength - len(currentLine)) / 2
+				if padLen > 0 {
+					padding = strings.Repeat(" ", padLen)
+				}
+			case "justify":
+				charLen := len(currentLine) - spaces
+				padLen := terLength - charLen
+				if padLen > 0 && spaces > 0 {
+					paddingSpace := padLen / spaces
+					spaceStr := strings.Repeat(" ", paddingSpace)
+					currentLine = strings.ReplaceAll(currentLine, "?", spaceStr)
+				} else {
+					currentLine = strings.ReplaceAll(currentLine, "?", "")
+				}
+			case "left":
+			default:
+			}
+
+			result.WriteString(padding + currentLine + "\n")
 		}
 	}
-	terLength := 80
-	switch side {
-	case "left":
-		fmt.Print(result.String())
-	case "right":
-		padding = strings.Repeat("_", terLength - len(lineOutput)/9)
-		fmt.Print(padding + result.String())
-	case "center":
-		padding = strings.Repeat("_", (terLength - (len(lineOutput)/9))/2)
-		fmt.Print(padding + result.String())
-	case "justify":
-		padding = strings.Repeat(" ", (terLength - ((len(lineOutput)/9)/spaces)))
-		lines := strings.ReplaceAll(result.String(), "?", padding)
-		fmt.Print(lines)
-	default:
-		fmt.Print("--align=<type> not supported, Defaulted to Left")
-	}
+
+	fmt.Print(result.String())
 }
