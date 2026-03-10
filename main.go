@@ -50,7 +50,7 @@ func main() {
 		return
 	}
 
-	finalArt, err := tree.TestGenerateArt()GenerateArt(text, side, standardBytes)
+	finalArt, err := tree.GenerateArt(text, side, standardBytes)
 	if err != nil {
 		fmt.Println(err)
 		return
