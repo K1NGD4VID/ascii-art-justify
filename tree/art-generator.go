@@ -2,8 +2,30 @@ package tree
 
 import (
 	"errors"
+	"os"
+	"os/exec"
+	"strconv"
 	"strings"
 )
+
+func terLength() int {
+	cmd := exec.Command("stty", "size")
+	cmd.Stdin = os.Stdin
+
+	output, err := cmd.Output()
+	if err != nil {
+		return 80
+	}
+	parts := strings.Fields(string(output))
+	if len(parts) != 2 {
+		return 80
+	}
+	width, err := strconv.Atoi(parts[1])
+	if err != nil {
+		return 80
+	}
+	return width
+}
 
 func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 	standardStr := strings.ReplaceAll(string(fileBytes), "\r\n", "\n")
@@ -13,7 +35,7 @@ func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 	word := strings.Split(text, "\n")
 
 	var result strings.Builder
-	terLength := 120
+	terLength := terLength()
 
 	if side == "" {
 		side = "left"
