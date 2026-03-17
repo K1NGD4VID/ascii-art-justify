@@ -88,5 +88,5 @@ func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 		}
 	}
 
-	return result.String(), nil
+	return strings.TrimPrefix(result.String(), "\n"), nil
 }

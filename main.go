@@ -9,7 +9,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 || len(os.Args) > 4 {
-		fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]")
+		fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]\n\nExample: go run . --align=right something standard")
 		return
 	}
 
@@ -29,7 +29,7 @@ func main() {
 			text = os.Args[2]
 			banner = "banners/" + os.Args[3] + ".txt"
 		} else {
-			fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]")
+			fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]\n\nExample: go run . --align=right something standard")
 			return
 		}
 	}
@@ -42,11 +42,9 @@ func main() {
 		return
 	}
 
-	fmt.Println(banner)
-
 	standardBytes, err := os.ReadFile(banner)
 	if err != nil {
-		fmt.Println("Error reading banner file:", err)
+		fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]\n\nExample: go run . --align=right something standard")
 		return
 	}
 
