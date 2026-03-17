@@ -74,7 +74,6 @@ func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 			}
 
 			if currentLine == "" {
-				result.WriteByte('\n')
 				continue
 			}
 
@@ -88,5 +87,5 @@ func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 		}
 	}
 
-	return strings.TrimPrefix(result.String(), "\n"), nil
+	return result.String(), nil
 }
