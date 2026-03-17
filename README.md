@@ -45,11 +45,11 @@ go run . --align=justify "Hello World" thinkertoy
 go run . [OPTION] [STRING] [BANNER]
 ```
 
-| Argument | Description | Required |
-|----------|-------------|----------|
-| `OPTION` | Alignment flag: `--align=left`, `--align=right`, `--align=center`, `--align=justify` | No (defaults to left) |
-| `STRING` | The text to convert to ASCII art | Yes |
-| `BANNER` | Banner style: `standard`, `shadow`, `thinkertoy` | No (defaults to standard) |
+| Argument | Description                                                                          | Required                  |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------- |
+| `OPTION` | Alignment flag: `--align=left`, `--align=right`, `--align=center`, `--align=justify` | No (defaults to left)     |
+| `STRING` | The text to convert to ASCII art                                                     | Yes                       |
+| `BANNER` | Banner style: `standard`, `shadow`, `thinkertoy`                                     | No (defaults to standard) |
 
 ### Multi-line Text
 
@@ -112,6 +112,7 @@ go test ./tree/...
 ```
 
 The test suite covers:
+
 - Standard left alignment
 - Justify validation (requires multiple words)
 - Invalid alignment side handling
@@ -140,8 +141,8 @@ go run . --align=justify "Hello World" standard
 ## Error Handling
 
 The application handles various error cases:
+
 - Invalid alignment options return "Not a Valid Side"
 - Justify alignment requires at least 2 words (returns "Input Error: input has to have at least two word")
 - Missing banner files are reported with file read errors
 - Invalid character inputs are silently skipped
-
