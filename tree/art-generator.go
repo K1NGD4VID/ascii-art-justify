@@ -74,7 +74,6 @@ func GenerateArt(text, side string, fileBytes []byte) (string, error) {
 			}
 
 			if currentLine == "" {
-				result.WriteByte('\n')
 				continue
 			}
 
